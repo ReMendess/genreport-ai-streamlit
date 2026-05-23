@@ -6,7 +6,7 @@ from app.report_pipeline import ReportNotFoundError, prepare_vector_store
 from app.ui import inject_dasa_styles, render_hero, render_info_cards
 
 st.set_page_config(
-    page_title="GenReport Simplify AI | Dasa",
+    page_title="AIReport Gen-Experience | Dasa",
     page_icon="🧬",
     layout="wide",
     initial_sidebar_state="expanded",

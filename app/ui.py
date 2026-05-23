@@ -116,7 +116,7 @@ def render_hero() -> None:
         """
         <div class="dasa-hero">
             <div class="dasa-badge">Dasa · Genética Preventiva</div>
-            <h1>GenReport Simplify AI</h1>
+            <h1>AIReport Gen-Experience</h1>
             <p>
                 Interpretação inteligente de relatórios genéticos com IA generativa,
                 busca semântica e arquitetura RAG — em linguagem clara e acessível.

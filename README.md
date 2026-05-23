@@ -1,11 +1,11 @@
-# GenReport Simplify AI
+# AIReport Gen-Experience
 
 <p align="center">
   <a href="https://www.fiap.com.br/"><img src="assets/logo-fiap.png" alt="FIAP" width="35%"></a>
 </p>
 
 <p align="center">
-  <strong>Enterprise Challenge · Sprint 1 · Dasa / Genera</strong>
+  <strong>Enterprise Challenge · Sprint 2 · Dasa / Genera</strong>
 </p>
 
 ---
@@ -14,6 +14,7 @@ Aplicação de **interpretação inteligente de relatórios genéticos** que tra
 
 ## Índice
 
+- [Autor](#autor)
 - [Sobre o projeto](#sobre-o-projeto)
 - [Problema de negócio](#problema-de-negócio)
 - [Como funciona](#como-funciona)
@@ -25,14 +26,25 @@ Aplicação de **interpretação inteligente de relatórios genéticos** que tra
 - [Interface web (Streamlit)](#interface-web-streamlit)
 - [Modo terminal (CLI)](#modo-terminal-cli)
 - [Governança e privacidade](#governança-e-privacidade)
-- [Equipe](#equipe)
 - [Próximos passos](#próximos-passos)
+
+
+
+---
+
+## Autor
+
+**Enterprise Challenge — Sprint 1 — DASA**
+
+| Nome | RM | LinkedIn |
+|------------|-----|----------|
+| Renan de Oliveira Mendes | RM563145 | [Perfil](https://www.linkedin.com/in/renanmendes26/) |
 
 ---
 
 ## Sobre o projeto
 
-O **GenReport Simplify AI** foi desenvolvido no contexto do **Enterprise Challenge FIAP × Dasa**, para o produto **Genera**: exames genéticos que entregam informações valiosas sobre predisposições, metabolismo, saúde e muito mais.
+O **AIReport Gen-Experience** foi desenvolvido no contexto do **Enterprise Challenge FIAP × Dasa**, para o produto **Genera**: exames genéticos que entregam informações valiosas sobre predisposições, metabolismo, saúde e muito mais.
 
 O desafio central é que relatórios genéticos costumam ser:
 
@@ -40,7 +52,7 @@ O desafio central é que relatórios genéticos costumam ser:
 - Entregues em **PDF estático**, com pouca interatividade
 - Difíceis de interpretar pelo **paciente** sem apoio profissional
 
-Nossa solução permite que o usuário **converse com o próprio relatório**: faz perguntas em linguagem natural e recebe respostas baseadas exclusivamente no conteúdo do documento, com tom acessível e foco em prevenção.
+A solução permite que o usuário **converse com o próprio relatório**: faz perguntas em linguagem natural e recebe respostas baseadas exclusivamente no conteúdo do documento, com tom acessível e foco em prevenção.
 
 ### O que a aplicação faz hoje
 
@@ -63,7 +75,7 @@ Os relatórios do Genera concentram dados sensíveis e relevantes, mas o formato
 - **Médico**: tempo extra para traduzir o relatório em linguagem acessível
 - **Dasa / Genera**: subutilização do valor percebido do exame
 
-O GenReport Simplify AI aumenta autonomia, clareza e engajamento, sem substituir o acompanhamento médico.
+O AIReport Gen-Experience aumenta autonomia, clareza e engajamento, sem substituir o acompanhamento médico.
 
 ### Personas
 
@@ -291,19 +303,6 @@ O *system prompt* em `app/prompt_engineering.py` reforça linguagem simples, tom
 
 ---
 
-## Equipe
-
-**Enterprise Challenge — Sprint 1 — DASA**
-
-| Integrante | RM | LinkedIn |
-|------------|-----|----------|
-| Renan de Oliveira Mendes | RM563145 | [Perfil](https://www.linkedin.com/in/renanmendes26/) |
-| Ricardo Batah Leone | RM563382 | [Perfil](https://www.linkedin.com/in/ricaleone/) |
-| Yuki Watanabe Kuramoto | RM565164 | [Perfil](https://www.linkedin.com/in/yuki-watanabe-kuramoto-858856146/) |
-| Rodrigo De Melo Reinaux Porto | RM564242 | [Perfil](https://br.linkedin.com/in/rodrigoreinaux/) |
-
----
-
 ## Próximos passos
 
 - [ ] Resumo automático dos principais riscos na abertura do app
@@ -332,5 +331,5 @@ Projeto desenvolvido para fins educacionais no **Enterprise Challenge FIAP**, em
 ---
 
 <p align="center">
-  <strong>GenReport Simplify AI</strong> — Transformando relatórios genéticos em clareza, prevenção e autonomia.
+  <strong>AIReport Gen-Experience</strong> — Transformando relatórios genéticos em clareza, prevenção e autonomia.
 </p>
