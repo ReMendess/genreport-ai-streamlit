@@ -10,13 +10,14 @@
 
 ---
 
-Aplicação de **interpretação inteligente de relatórios genéticos** que transforma PDFs técnicos em uma experiência conversacional, clara e orientada à prevenção — utilizando **RAG** (Retrieval-Augmented Generation), busca semântica e IA generativa local via **Ollama**.
+Aplicação de **conversação inteligente de relatórios genéticos da DASA** que transforma PDFs técnicos em uma experiência inteligente, conversacional, clara e orientada à prevenção — utilizando **RAG** (Retrieval-Augmented Generation), busca semântica e IA generativa local via **Ollama**.
 
 ## Índice
 
 - [Autor](#autor)
 - [Sobre o projeto](#sobre-o-projeto)
 - [Problema de negócio](#problema-de-negócio)
+- [Solução](#Solução)
 - [Como funciona](#como-funciona)
 - [Arquitetura](#arquitetura)
 - [Tecnologias](#tecnologias)
@@ -27,6 +28,7 @@ Aplicação de **interpretação inteligente de relatórios genéticos** que tra
 - [Modo terminal (CLI)](#modo-terminal-cli)
 - [Governança e privacidade](#governança-e-privacidade)
 - [Próximos passos](#próximos-passos)
+- [Conclusão](Conclusão)
 
 
 
@@ -44,15 +46,15 @@ Aplicação de **interpretação inteligente de relatórios genéticos** que tra
 
 ## Sobre o projeto
 
-O **AIReport Gen-Experience** foi desenvolvido no contexto do **Enterprise Challenge FIAP × Dasa**, para o produto **Genera**: exames genéticos que entregam informações valiosas sobre predisposições, metabolismo, saúde e muito mais.
+O **AIReport Gen-Experience** foi desenvolvido para o **Enterprise Challenge FIAP × Dasa**, especificamente para o produto **Genera**: exames genéticos que entregam informações valiosas sobre predisposições, metabolismo, saúde e muito mais.
 
 O desafio central é que relatórios genéticos costumam ser:
 
 - Extensos e em **linguagem técnica**
 - Entregues em **PDF estático**, com pouca interatividade
-- Difíceis de interpretar pelo **paciente** sem apoio profissional
+- Difíceis de interpretar pelo **cliente** sem apoio profissional
 
-A solução permite que o usuário **converse com o próprio relatório**: faz perguntas em linguagem natural e recebe respostas baseadas exclusivamente no conteúdo do documento, com tom acessível e foco em prevenção.
+O **AIReport Gen-Experience** permite que o usuário **converse com o próprio relatório**: faça perguntas em linguagem natural e receba respostas baseadas apenas no conteúdo do documento, com tom muito acessível e focado em prevenção.
 
 ### O que a aplicação faz hoje
 
@@ -69,13 +71,13 @@ A solução permite que o usuário **converse com o próprio relatório**: faz p
 
 ## Problema de negócio
 
-Os relatórios do Genera concentram dados sensíveis e relevantes, mas o formato atual gera fricção:
+Os relatórios do Genera concentram dados sensíveis e relevantes, mas o formato atual gera conflitos:
 
 - **Paciente**: dificuldade de entender riscos e próximos passos
 - **Médico**: tempo extra para traduzir o relatório em linguagem acessível
 - **Dasa / Genera**: subutilização do valor percebido do exame
 
-O AIReport Gen-Experience aumenta autonomia, clareza e engajamento, sem substituir o acompanhamento médico.
+O AIReport Gen-Experience aumenta a autonomia, clareza e engajamento, sem substituir o acompanhamento com o médico.
 
 ### Personas
 
@@ -84,6 +86,59 @@ O AIReport Gen-Experience aumenta autonomia, clareza e engajamento, sem substitu
 | **Paciente** | Entender resultados, riscos e hábitos de prevenção em linguagem simples |
 | **Médico** | Apoio rápido na comunicação e exploração do relatório |
 | **Dasa** | Diferencial de experiência e maior valor do produto Genera |
+
+---
+
+## Solução
+
+### Oportunidade de Negócio
+
+O mercado de saúde está migrando para:
+ - medicina personalizada; 
+ - prevenção; 
+ - experiência digital; 
+ - IA assistiva; 
+ - saúde orientada por dados. 
+
+O Genera possui enorme potencial de diferenciação ao transformar:
+relatórios estáticos
+em:
+**experiências conversacionais inteligentes.**
+
+
+### Valor Gerado para a Dasa
+
+| Área |Valor |
+|----------------|-----------|
+|Experiência do paciente | maior entendimento |
+|Engajamento | aumento do uso do exame |
+|Diferenciação competitiva| inovação digital |
+|Escalabilidade | redução de suporte interpretativo |
+|Fidelização | maior percepção de valor |
+|Saúde preventiva	 | incentivo a hábitos saudáveis |
+________________________________________
+### Valor Gerado para Pacientes
+
+|Benefício	| Impacto |
+|----------------|-----------|
+|Linguagem simples | acessibilidade |
+|Interação conversacional |	autonomia |
+|Explicabilidade	 | confiança |
+| Respostas contextualizadas | personalização |
+| Foco preventivo	| conscientização |
+________________________________________
+
+### Diferenciais Técnicos da Solução
+
+| Diferencial | Impacto |
+|----------------|-----------|
+|RAG | redução de alucinação |
+|Ollama local | privacidade |
+|Busca semântica | maior precisão |
+|ChromaDB | escalabilidade |
+|Engenharia de prompts | controle comportamental |
+|Explicabilidade | rastreabilidade |
+
 
 ---
 
@@ -198,7 +253,10 @@ genreport-ai-streamlit/
 ├── .streamlit/
 │   └── config.toml           # Tema azul/branco Dasa
 ├── requirements.txt
+├── assets
+├── relatorio_governanca_riscos.pdf
 └── README.md
+
 ```
 
 ---
@@ -227,7 +285,7 @@ ollama pull mistral
 cd genreport-ai-streamlit
 ```
 
-### 2. Crie um ambiente virtual (opcional, recomendado)
+### 2. Crie um ambiente virtual (opcional)
 
 ```bash
 py -3.10 -m venv .venv
@@ -292,6 +350,12 @@ O script carrega o PDF, indexa (ou reutiliza o cache) e abre um loop de pergunta
 
 ## Governança e privacidade
 
+Pensando e aprofundando em questões legais, éticas e de gonvernança de modelos de IA e dados, desenvolvi o relatório anexo 
+
+Por onde passo e especifico todos os pontos pensados, aplicados e planejados da solução, voltados a atender esses aspectos essenciais de análise de riscos.
+
+De forma resumida nessa etapa apliquei a seguinte abordagem:
+
 | Aspecto | Abordagem |
 |---------|-----------|
 | Dados genéticos | Altamente sensíveis — uso apenas local no protótipo |
@@ -303,14 +367,39 @@ O *system prompt* em `app/prompt_engineering.py` reforça linguagem simples, tom
 
 ---
 
-## Próximos passos
+## Próximos passos possíveis da solução
+
+
+Além do que já foi desenvolvido, atualmente estudo formas de expandir e melhorar a solução.
+
+Considerações e planejamento:
 
 - [ ] Resumo automático dos principais riscos na abertura do app
 - [ ] Suporte a múltiplos relatórios / perfis de paciente
-- [ ] Deploy em ambiente seguro com HTTPS e políticas de retenção de dados
-- [ ] Avaliação com usuários reais (pacientes e médicos)
-- [ ] Métricas de qualidade das respostas (RAG evaluation)
-- [ ] Integração opcional com APIs cloud (OpenAI) mantendo Ollama como padrão local
+- [ ] Dashboards genéticos; 
+- [ ] Integração nativa com plataforma Genera;
+- [ ] Correlação entre achados genéticos;
+- [ ] Memória Conversacional;
+- [ ] Sistema de Recomendação Personalizado
+- [ ] Deploy em ambiente seguro com HTTPS e políticas de retenção de dados;
+- [ ] Priorização de riscos;
+- [ ] Avaliação com usuários reais (pacientes e médicos);
+- [ ] Métricas de qualidade das respostas (RAG evaluation);
+- [ ] Integração opcional com APIs cloud (OpenAI);
+- [ ] Arquitetura Empresarial
+- [ ] Segurança Avançada
+
+ Dessa forma a solução se torna completa, implementada ao ambiente corporativo, de forma segura e visual.
+
+
+ O maior diferencial não será apenas:
+
+"conversar com o PDF"
+
+mas sim:
+
+**transformar dados genéticos complexos em inteligência preventiva personalizada.**
+
 
 ---
 
