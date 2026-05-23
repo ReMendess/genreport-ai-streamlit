@@ -29,9 +29,7 @@ Aplicação de **conversação inteligente de relatórios genéticos da DASA** q
 - [Interface web (Streamlit)](#interface-web-streamlit)
 - [Modo terminal (CLI)](#modo-terminal-cli)
 - [Governança e Privacidade](#governança-e-privacidade)
-- [Próximos Passos](#Próximos Passos)
-- [Conclusão](Conclusão)
-
+- [Próximos Passos](#Próximos-Passos)
 
 
 ---
@@ -256,7 +254,7 @@ genreport-ai-streamlit/
 │   └── config.toml           # Tema azul/branco Dasa
 ├── requirements.txt
 ├── assets
-├── relatorio_governanca_riscos.pdf
+├── relatorio_governaca_riscos.pdf
 └── README.md
 
 ```
@@ -352,7 +350,7 @@ O script carrega o PDF, indexa (ou reutiliza o cache) e abre um loop de pergunta
 
 ## Governança e Privacidade
 
-Pensando e aprofundando em questões legais, éticas e de gonvernança de modelos de IA e dados, desenvolvi o relatório anexo 
+Pensando e aprofundando em questões legais, éticas e de gonvernança de modelos de IA e dados, desenvolvi o relatório anexo "relatorio_governaca_riscos.pdf"
 
 Por onde passo e especifico todos os pontos pensados, aplicados e planejados da solução, voltados a atender esses aspectos essenciais de análise de riscos.
 
