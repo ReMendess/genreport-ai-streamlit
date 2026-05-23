@@ -10,6 +10,8 @@
 
 ---
 
+# Enterprise Challenge - SPRINT 2 - DASA
+
 Aplicação de **conversação inteligente de relatórios genéticos da DASA** que transforma PDFs técnicos em uma experiência inteligente, conversacional, clara e orientada à prevenção — utilizando **RAG** (Retrieval-Augmented Generation), busca semântica e IA generativa local via **Ollama**.
 
 ## Índice
@@ -26,8 +28,8 @@ Aplicação de **conversação inteligente de relatórios genéticos da DASA** q
 - [Instalação e execução](#instalação-e-execução)
 - [Interface web (Streamlit)](#interface-web-streamlit)
 - [Modo terminal (CLI)](#modo-terminal-cli)
-- [Governança e privacidade](#governança-e-privacidade)
-- [Próximos passos](#próximos-passos)
+- [Governança e Privacidade](#governança-e-privacidade)
+- [Próximos Passos](#Próximos Passos)
 - [Conclusão](Conclusão)
 
 
@@ -38,9 +40,9 @@ Aplicação de **conversação inteligente de relatórios genéticos da DASA** q
 
 **Enterprise Challenge — Sprint 1 — DASA**
 
-| Nome | RM | LinkedIn |
-|------------|-----|----------|
-| Renan de Oliveira Mendes | RM563145 | [Perfil](https://www.linkedin.com/in/renanmendes26/) |
+| Nome | RM | 
+|------------|-----|
+| <a href="https://www.linkedin.com/in/renanmendes26/">Renan de Oliveira Mendes | RM563145</a> |
 
 ---
 
@@ -348,7 +350,7 @@ O script carrega o PDF, indexa (ou reutiliza o cache) e abre um loop de pergunta
 
 ---
 
-## Governança e privacidade
+## Governança e Privacidade
 
 Pensando e aprofundando em questões legais, éticas e de gonvernança de modelos de IA e dados, desenvolvi o relatório anexo 
 
@@ -367,8 +369,7 @@ O *system prompt* em `app/prompt_engineering.py` reforça linguagem simples, tom
 
 ---
 
-## Próximos passos possíveis da solução
-
+## Próximos Passos
 
 Além do que já foi desenvolvido, atualmente estudo formas de expandir e melhorar a solução.
 
@@ -399,7 +400,6 @@ Considerações e planejamento:
 mas sim:
 
 **transformar dados genéticos complexos em inteligência preventiva personalizada.**
-
 
 ---
 
