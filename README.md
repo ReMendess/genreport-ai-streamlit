@@ -69,6 +69,16 @@ O **AIReport Gen-Experience** permite que o usuário **converse com o próprio r
 | Interface Dasa | Streamlit com identidade visual azul e branco |
 | Guardrails de IA | Sem diagnóstico, sem prescrição, linguagem preventiva |
 
+### Relatório Simulado
+
+<img src="assets/relatorio_simulado.png" widht="150">
+
+### Processamento
+
+### Interface
+
+### Resposta do Modelo
+
 ---
 
 ## Problema de negócio
@@ -152,6 +162,7 @@ O fluxo segue uma arquitetura **RAG** em quatro etapas:
 2. **Processamento** — Texto extraído (PyMuPDF), limpo e dividido em trechos (*chunks*).
 3. **Indexação** — Embeddings (`sentence-transformers/all-MiniLM-L6-v2`) armazenados no ChromaDB em `data/vectordb/`.
 4. **Consulta** — A pergunta do usuário recupera os trechos mais relevantes; o modelo **Mistral** (Ollama) gera a resposta usando apenas esse contexto.
+
 
 Na primeira execução, a indexação pode levar alguns minutos. Nas seguintes, o sistema reutiliza o cache vetorial enquanto o arquivo PDF não for alterado.
 

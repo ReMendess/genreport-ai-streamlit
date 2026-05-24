@@ -82,7 +82,6 @@ def main():
     render_sidebar(report_name, fingerprint)
 
     st.markdown("### Assistente genético")
-    st.caption("Converse com o relatório já indexado — sem necessidade de upload.")
 
     for message in st.session_state.messages:
         with st.chat_message(message["role"], avatar="🧬" if message["role"] == "assistant" else "👤"):
