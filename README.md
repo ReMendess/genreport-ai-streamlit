@@ -14,6 +14,8 @@
 
 Aplicação de **conversação inteligente de relatórios genéticos da DASA** que transforma PDFs técnicos em uma experiência inteligente, conversacional, clara e orientada à prevenção — utilizando **RAG** (Retrieval-Augmented Generation), busca semântica e IA generativa local via **Ollama**.
 
+### Link do vídeo: 
+
 ## Índice
 
 - [Autor](#autor)
@@ -193,9 +195,6 @@ flowchart TB
     VDB --> RET --> LLM --> RSP --> ST
 ```
 
-<p align="center">
-  <img src="assets/Dasa_Solution.drawio.png" alt="Diagrama da solução Dasa" width="80%">
-</p>
 
 ### Pipeline de dados (PDF → resposta)
 
