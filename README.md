@@ -14,7 +14,7 @@
 
 Aplicação de **conversação inteligente de relatórios genéticos da DASA** que transforma PDFs técnicos em uma experiência inteligente, conversacional, clara e orientada à prevenção — utilizando **RAG** (Retrieval-Augmented Generation), busca semântica e IA generativa local via **Ollama**.
 
-### Link do vídeo: 
+### Link do vídeo: https://youtu.be/sMxFcjAoclM
 
 ## Índice
 
