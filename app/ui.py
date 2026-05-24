@@ -7,11 +7,9 @@ def inject_dasa_styles() -> None:
     st.markdown(
         f"""
         <style>
-            @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
-
             .stApp {{
                 background: linear-gradient(180deg, #ffffff 0%, {DASA_BLUE_LIGHT} 100%);
-                font-family: 'Source Sans 3', sans-serif;
+                font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
             }}
 
             [data-testid="stSidebar"] {{

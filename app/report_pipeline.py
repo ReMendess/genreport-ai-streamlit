@@ -3,7 +3,7 @@ from pathlib import Path
 from app.config import DEFAULT_PDF_NAME, RAW_DATA_DIR
 from app.parser_pdf import extract_text_from_pdf
 from app.text_cleaner import clean_text
-from app.vector_store import get_or_create_vector_store
+from app.vector_store import get_or_create_vector_store, try_load_cached_store
 
 
 class ReportNotFoundError(FileNotFoundError):
@@ -32,9 +32,14 @@ def file_fingerprint(pdf_path: Path) -> str:
     return f"{pdf_path.resolve()}:{stat.st_mtime_ns}:{stat.st_size}"
 
 
-def prepare_vector_store(pdf_path: Path | None = None):
+def prepare_vector_store(pdf_path: Path | None = None, *, force_reindex: bool = False):
     pdf_path = pdf_path or resolve_report_pdf()
     fingerprint = file_fingerprint(pdf_path)
+
+    if not force_reindex:
+        cached = try_load_cached_store(fingerprint)
+        if cached is not None:
+            return cached, pdf_path, fingerprint
 
     raw_text = extract_text_from_pdf(str(pdf_path))
     cleaned_text = clean_text(raw_text)

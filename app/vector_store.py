@@ -4,17 +4,25 @@ from pathlib import Path
 from langchain_community.vectorstores import Chroma
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from app.config import VECTORDB_DIR
+from app.config import EMBED_MODEL, VECTORDB_DIR
 from app.embeddings import load_embedding_model
 
 HASH_FILE = VECTORDB_DIR / ".source_hash"
 CHROMA_DB_FILE = VECTORDB_DIR / "chroma.sqlite3"
-CHUNK_SIZE = 800
-CHUNK_OVERLAP = 120
+CHUNK_SIZE = 1000
+CHUNK_OVERLAP = 80
+
+
+def _cache_key(source_fingerprint: str) -> str:
+    return f"{source_fingerprint}|{EMBED_MODEL}"
 
 
 def _has_persisted_store() -> bool:
     return CHROMA_DB_FILE.exists()
+
+
+def clear_vector_cache() -> None:
+    _clear_vectordb_dir()
 
 
 def _clear_vectordb_dir() -> None:
@@ -36,20 +44,33 @@ def _load_existing_store(embeddings):
     )
 
 
-def get_or_create_vector_store(text: str, source_fingerprint: str):
+def try_load_cached_store(source_fingerprint: str):
+    """Carrega o índice persistido sem reprocessar o PDF."""
+    cache_key = _cache_key(source_fingerprint)
     VECTORDB_DIR.mkdir(parents=True, exist_ok=True)
-    embeddings = load_embedding_model()
 
-    if (
+    if not (
         HASH_FILE.exists()
-        and HASH_FILE.read_text(encoding="utf-8").strip() == source_fingerprint
+        and HASH_FILE.read_text(encoding="utf-8").strip() == cache_key
         and _has_persisted_store()
     ):
-        try:
-            return _load_existing_store(embeddings)
-        except Exception:
-            pass
+        return None
 
+    try:
+        return _load_existing_store(load_embedding_model())
+    except Exception:
+        return None
+
+
+def get_or_create_vector_store(text: str, source_fingerprint: str):
+    VECTORDB_DIR.mkdir(parents=True, exist_ok=True)
+    cache_key = _cache_key(source_fingerprint)
+
+    cached = try_load_cached_store(source_fingerprint)
+    if cached is not None:
+        return cached
+
+    embeddings = load_embedding_model()
     _clear_vectordb_dir()
 
     splitter = RecursiveCharacterTextSplitter(
@@ -64,7 +85,7 @@ def get_or_create_vector_store(text: str, source_fingerprint: str):
         persist_directory=str(VECTORDB_DIR),
     )
 
-    HASH_FILE.write_text(source_fingerprint, encoding="utf-8")
+    HASH_FILE.write_text(cache_key, encoding="utf-8")
     return vectordb
 
 

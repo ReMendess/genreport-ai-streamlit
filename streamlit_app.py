@@ -1,8 +1,6 @@
 import streamlit as st
 
 from app.config import RAW_DATA_DIR
-from app.rag_engine import ask_question
-from app.report_pipeline import ReportNotFoundError, prepare_vector_store
 from app.ui import inject_dasa_styles, render_hero, render_info_cards
 
 st.set_page_config(
@@ -15,6 +13,8 @@ st.set_page_config(
 
 @st.cache_resource(show_spinner=False)
 def load_vector_store():
+    from app.report_pipeline import prepare_vector_store
+
     vectordb, pdf_path, fingerprint = prepare_vector_store()
     return vectordb, pdf_path.name, fingerprint
 
@@ -36,6 +36,9 @@ def render_sidebar(report_name: str, fingerprint: str) -> None:
     st.sidebar.markdown("---")
     st.sidebar.markdown("### Ações")
     if st.sidebar.button("Reprocessar relatório"):
+        from app.vector_store import clear_vector_cache
+
+        clear_vector_cache()
         st.cache_resource.clear()
         st.session_state.messages = []
         st.rerun()
@@ -59,27 +62,29 @@ def render_sidebar(report_name: str, fingerprint: str) -> None:
 
 def main():
     inject_dasa_styles()
-    render_hero()
-    render_info_cards()
 
     if "messages" not in st.session_state:
         st.session_state.messages = []
 
     try:
-        with st.spinner("Carregando relatório genético..."):
+        with st.spinner("Carregando índice do relatório…"):
             vectordb, report_name, fingerprint = load_vector_store()
-    except ReportNotFoundError as exc:
-        st.error(str(exc))
-        st.info(
-            f"Adicione o arquivo PDF em `{RAW_DATA_DIR}` "
-            "(por exemplo, `genetic_report.pdf`) e recarregue a página."
-        )
-        return
     except Exception as exc:
-        st.error(f"Erro ao processar o relatório: {exc}")
+        from app.report_pipeline import ReportNotFoundError
+
+        if isinstance(exc, ReportNotFoundError):
+            st.error(str(exc))
+            st.info(
+                f"Adicione o arquivo PDF em `{RAW_DATA_DIR}` "
+                "(por exemplo, `genetic_report.pdf`) e recarregue a página."
+            )
+        else:
+            st.error(f"Erro ao processar o relatório: {exc}")
         return
 
     render_sidebar(report_name, fingerprint)
+    render_hero()
+    render_info_cards()
 
     st.markdown("### Assistente genético")
 
@@ -91,10 +96,19 @@ def main():
                     st.markdown(message["sources"])
 
     if prompt := st.chat_input("Faça uma pergunta sobre o seu relatório genético..."):
-        st.session_state.messages.append({"role": "user", "content": prompt})
+        from app.rag_engine import ask_question
 
-        with st.spinner("Analisando relatório..."):
-            result = ask_question(vectordb, prompt)
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        with st.chat_message("user", avatar="👤"):
+            st.markdown(prompt)
+
+        with st.chat_message("assistant", avatar="🧬"):
+            with st.spinner("Analisando relatório…"):
+                result = ask_question(vectordb, prompt)
+            st.markdown(result["answer"])
+            if result["sources"]:
+                with st.expander("Fontes utilizadas"):
+                    st.markdown(result["sources"])
 
         st.session_state.messages.append(
             {
@@ -103,7 +117,6 @@ def main():
                 "sources": result["sources"],
             }
         )
-        st.rerun()
 
 
 if __name__ == "__main__":

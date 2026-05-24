@@ -7,6 +7,10 @@ font = "sans serif"
 
 [server]
 headless = true
+fileWatcherType = "none"
+
+[runner]
+fastReruns = true
 
 [browser]
 gatherUsageStats = false
