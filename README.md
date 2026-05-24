@@ -58,6 +58,9 @@ O desafio central é que relatórios genéticos costumam ser:
 
 O **AIReport Gen-Experience** permite que o usuário **converse com o próprio relatório**: faça perguntas em linguagem natural e receba respostas baseadas apenas no conteúdo do documento, com tom muito acessível e focado em prevenção.
 
+
+<img src="assets/home_page.png" widht="150">
+
 ### O que a aplicação faz hoje
 
 | Funcionalidade | Descrição |
@@ -75,9 +78,14 @@ O **AIReport Gen-Experience** permite que o usuário **converse com o próprio r
 
 ### Processamento
 
-### Interface
+<img src="assets/ollama_running.png" widht="150">
+
+
 
 ### Resposta do Modelo
+
+<img src="assets/resposta_agente.png" widht="150">
+<img src="assets/fontes_Resposta.png" widht="150">
 
 ---
 
