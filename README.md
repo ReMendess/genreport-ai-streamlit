@@ -428,13 +428,3 @@ mas sim:
 | US3 | Como paciente, quero visualizar um resumo dos principais riscos | Planejado |
 
 ---
-
-## Licença e contexto acadêmico
-
-Projeto desenvolvido para fins educacionais no **Enterprise Challenge FIAP**, em parceria com a **Dasa**. O uso de dados genéticos reais deve seguir políticas de privacidade, LGPD e orientação institucional da Dasa.
-
----
-
-<p align="center">
-  <strong>AIReport Gen-Experience</strong> — Transformando relatórios genéticos em clareza, prevenção e autonomia.
-</p>
